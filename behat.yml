@@ -1,0 +1,9 @@
+default:
+  autoload:
+    '': '%paths.base%/tests/php/bootstrap'
+  suites:
+    sysell:
+      paths:
+        - '%paths.base%/tests/features'
+      contexts:
+        - FeatureContext
