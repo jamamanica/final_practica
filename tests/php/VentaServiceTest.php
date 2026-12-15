@@ -44,4 +44,15 @@ class VentaServiceTest extends TestCase
 
         $ventas->registrarVenta('Local 1', 'JEA-SLI-32', 3, 0, 'YAPE', 360.00);
     }
+
+    public function testListarVentasRegistradas(): void
+    {
+        $stock = new StockService();
+        $stock->registrarPrenda('Local 1', 'CAM-OXF-M', 100.00, 10, 2);
+        $ventas = new VentaService($stock);
+
+        $ventas->registrarVenta('Local 1', 'CAM-OXF-M', 1, 0, 'YAPE', 100.00);
+
+        $this->assertCount(1, $ventas->listarVentas());
+    }
 }
