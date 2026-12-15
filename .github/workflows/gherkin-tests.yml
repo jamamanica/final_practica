@@ -1,0 +1,27 @@
+name: BDD - Gherkin Tests
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  behat:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer
+
+      - name: Instalar dependencias con Composer
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Ejecutar escenarios Gherkin (Behat)
+        run: vendor/bin/behat

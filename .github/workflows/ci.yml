@@ -1,0 +1,30 @@
+name: CI - PHPUnit
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  phpunit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          tools: composer
+
+      - name: Instalar dependencias con Composer
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Revisar sintaxis PHP
+        run: find src tests/php -name "*.php" -print0 | xargs -0 -n1 php -l
+
+      - name: Ejecutar pruebas unitarias (PHPUnit)
+        run: vendor/bin/phpunit
