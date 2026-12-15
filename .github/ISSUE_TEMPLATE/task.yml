@@ -1,0 +1,32 @@
+name: Tarea Técnica
+description: Plantilla para registrar una tarea de desarrollo o pruebas
+title: "[TASK] "
+labels: ["task"]
+body:
+  - type: input
+    id: hu_relacionada
+    attributes:
+      label: Historia de Usuario relacionada
+      placeholder: "Ej: HU-001"
+    validations:
+      required: true
+
+  - type: textarea
+    id: detalle
+    attributes:
+      label: Descripción de la tarea
+      placeholder: Explica brevemente qué se debe hacer.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo de tarea
+      options:
+        - Backend PHP
+        - Pruebas (PHPUnit / Gherkin)
+        - Documentación
+        - Configuración / CI
+    validations:
+      required: true

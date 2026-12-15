@@ -1,0 +1,53 @@
+name: Historia de Usuario
+description: Plantilla para registrar una Historia de Usuario del proyecto SYSELL
+title: "[HU-00X] "
+labels: ["user-story"]
+body:
+  - type: input
+    id: id_hu
+    attributes:
+      label: ID de Historia de Usuario
+      placeholder: "Ej: HU-001"
+    validations:
+      required: true
+
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: Descripción
+      placeholder: |
+        Como [rol],
+        Quiero [funcionalidad],
+        Para [beneficio].
+    validations:
+      required: true
+
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Criterios de Aceptación (Gherkin)
+      placeholder: |
+        Given ...
+        When ...
+        Then ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: prioridad
+    attributes:
+      label: Prioridad
+      options:
+        - Alta
+        - Media
+        - Baja
+    validations:
+      required: true
+
+  - type: input
+    id: puntos
+    attributes:
+      label: Story Points
+      placeholder: "Ej: 3, 5, 8"
+    validations:
+      required: true
